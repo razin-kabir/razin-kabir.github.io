@@ -166,6 +166,7 @@
   :root.theme-fade body, :root.theme-fade .bar, :root.theme-fade .delta path {
     transition: background-color .8s ease, color .8s ease, border-color .8s ease, stroke .8s ease;
   }
+  :root.theme-fade { transition: --glow-a .8s ease, --glow-b .8s ease; }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
@@ -178,6 +179,27 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+  /* Hero glow: a faint wash of colour across the top of the page that scrolls away with it.
+     The colours are registered so they can fade with the rest of the page when the theme changes. */
+  @property --glow-a { syntax: "<color>"; inherits: true; initial-value: transparent; }
+  @property --glow-b { syntax: "<color>"; inherits: true; initial-value: transparent; }
+  :root { --glow-a: rgb(200 144 26 / .14); --glow-b: rgb(47 107 126 / .07); }
+  :root[data-theme="dark"] { --glow-a: rgb(134 188 203 / .15); --glow-b: rgb(214 166 70 / .08); }
+  body {
+    background-image:
+      radial-gradient(ellipse 50% 65% at 82% 18%, var(--glow-a), transparent 72%),
+      radial-gradient(ellipse 42% 55% at 8% 22%, var(--glow-b), transparent 72%);
+    background-size: 100% 52rem;
+    background-repeat: no-repeat;
+  }
+  @media (max-width: 820px) {
+    body {
+      background-image:
+        radial-gradient(ellipse 110% 45% at 90% 8%, var(--glow-a), transparent 72%),
+        radial-gradient(ellipse 90% 35% at 0% 30%, var(--glow-b), transparent 72%);
+      background-size: 100% 60rem;
+    }
   }
   a { color: var(--water); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
   a:hover { text-decoration-color: var(--straw); text-decoration-thickness: 2px; }
