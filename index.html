@@ -296,6 +296,7 @@
   .map-preview:hover .map-preview-caption { border-bottom-color: var(--straw); }
   .project p.map-credit { font-family: var(--sans); font-size: .8rem; color: var(--ink-soft); margin: .15rem 0 1.3rem; max-width: 32rem; }
   .map-preview.tall { max-width: 24rem; }
+  .map-preview.wide { max-width: none; }
   .map-preview .map-dark { display: none; }
   :root[data-theme="dark"] .map-preview .map-light { display: none; }
   :root[data-theme="dark"] .map-preview .map-dark { display: block; }
@@ -576,12 +577,19 @@
             <h3>Fish and shrimp value chains after Covid-19</h3>
             <p class="when">First-authored journal article, 2023</p>
             <p>How the pandemic affected business continuity and resilience among fish and shrimp value chain actors in Bangladesh, based on two rounds of phone surveys with 1,751 value chain actors. Farm clusters turned out to be negatively correlated with resilience under covariate shocks. The study was part of a larger project on Covid-19 and value chains in Bangladesh, Burkina Faso and Uganda.</p>
+            <a class="map-preview wide" href="https://doi.org/10.1002/aepp.13356">
+              <picture class="map-light"><source srcset="images/covid-closures-light.webp" type="image/webp"><img src="images/covid-closures-light.png" width="1140" height="900" loading="lazy" decoding="async" alt="Chart: in every segment of the fish and shrimp value chains, the share of surveyed actors that had closed rose between March&ndash;April and June&ndash;July 2021; shrimp exporters from 33% to 47%, processors from 29% to 42%"></picture>
+              <picture class="map-dark"><source srcset="images/covid-closures-dark.webp" type="image/webp"><img src="images/covid-closures-dark.png" width="1140" height="900" loading="lazy" decoding="async" alt="Chart: in every segment of the fish and shrimp value chains, the share of surveyed actors that had closed rose between March&ndash;April and June&ndash;July 2021; shrimp exporters from 33% to 47%, processors from 29% to 42%"></picture>
+              <span class="map-preview-caption">Read the article <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <p class="map-credit" style="max-width:none">Drawn from Table 1 of the article. <a href="https://github.com/razin-kabir/fish-shrimp-covid-resilience">Chart code and data</a> on GitHub.</p>
             <dl class="facts">
               <dt>Published in</dt><dd>Applied Economic Perspectives and Policy 45(4)</dd>
               <dt>Presented</dt><dd>31st ICAE (2021); 10th Sri Lankan Economic Research Conference (2022); AEPP South Asia Special Issue Conference, Kathmandu (2022)</dd>
             </dl>
             <ul class="outputs">
               <li><a href="https://doi.org/10.1002/aepp.13356">Article</a></li>
+              <li><a href="https://github.com/razin-kabir/fish-shrimp-covid-resilience">Chart code</a></li>
               <li><a href="https://bangladesh.ifpri.info/2023/06/blog-resilience-and-covid-19-insights-into-fish-and-shrimp-value-chains-in-bangladesh/">Blog post</a></li>
             </ul>
           </article>
