@@ -862,6 +862,21 @@
     }, { rootMargin: '-35% 0px -60% 0px' });
     sections.forEach(function (sec) { io.observe(sec); });
   })();
+  /* Links to other sites and to PDFs open in a new tab; section and email links stay in this tab */
+  (function () {
+    var note = ' (opens in a new tab)';
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (!/^https?:\/\//i.test(href) && !/\.pdf(?:[?#]|$)/i.test(href)) return;
+      a.target = '_blank';
+      a.relList.add('noopener');
+      if (a.hasAttribute('aria-label')) { a.setAttribute('aria-label', a.getAttribute('aria-label') + note); return; }
+      var s = document.createElement('span');
+      s.className = 'sr-only';
+      s.textContent = note;
+      a.appendChild(s);
+    });
+  })();
 </script>
 </body>
 </html>
